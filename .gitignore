@@ -2,3 +2,4 @@
 .env
 .vscode
 .spotify_cache
+*__pycache__
