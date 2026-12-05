@@ -1,0 +1,218 @@
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: rgb(70, 70, 70);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    transition: background 2s ease;
+    /* Фон задается через JS, как раньше */
+}
+
+/* Главный контейнер: разбиваем на 3 колонки */
+.dashboard {
+    display: flex;
+    flex-direction: row; /* Горизонтально */
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Общие стили для каждой из 3 колонок */
+.column {
+    flex: 1; /* Каждая занимает ровно 1/3 (640px) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Центрируем содержимое по вертикали */
+    align-items: center;     /* Центрируем по горизонтали */
+    height: 100%;
+    border-right: 1px solid rgba(0,0,0,0.1); /* Тонкая линия-разделитель */
+}
+
+.column:last-child {
+    border-right: none; /* Убираем линию у последней колонки */
+}
+
+/* --- Стили для погоды (левая колонка) --- */
+.icon-container {
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
+.icon-container img {
+    display: block;
+    width: 100px; /* Уменьшил, чтобы влезло в 480px по высоте */
+    height: auto;
+    margin: 0;
+}
+.temp {
+    font-size: 80px;
+    font-weight: bold;
+    line-height: 1;
+    margin: -10px 0 5px 0; /* Отрицательный отступ подтягивает к иконке */
+}
+.wind {
+    font-size: 28px;
+    line-height: 1;
+    margin: 0;
+}
+
+/* --- Стили для часов (центральная колонка) --- */
+.time {
+    font-size: 120px; /* Крупные часы */
+    font-weight: bold;
+    line-height: 1;
+    margin: 0;
+}
+.date {
+    font-size: 32px;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+/* --- Стили для колонки Spotify --- */
+.spotify-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.spotify-cover {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin-bottom: 15px;
+}
+
+.spotify-track {
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Обрезает длинные названия */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.spotify-artist {
+    font-size: 18px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.spotify-controls {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    color: rgb(70, 70, 70);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn:active {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.spotify-idle {
+    font-size: 20px;
+    opacity: 0.6;
+}
+
+/* Контейнер для прогресс-бара и времени */
+.spotify-progress-container {
+    display: flex;
+    align-items: center;
+    width: 80%; /* Ширина полоски относительно колонки */
+    margin-top: 15px;
+    margin-bottom: 15px;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(70, 70, 70, 0.7);
+}
+
+/* Сама полоска (серая) */
+.spotify-progress-bar {
+    flex-grow: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Заполненная часть полоски (цветная) */
+.spotify-progress-fill {
+    height: 100%;
+    background: rgb(70, 70, 70);
+    width: 0%;
+    border-radius: 3px;
+    transition: width 0.1s linear; /* Плавное обновление */
+}
+
+/* Текст времени */
+.spotify-time {
+    min-width: 35px;
+    text-align: center;
+    font-variant-numeric: tabular-nums; /* Чтобы цифры не прыгали */
+}
+
+/* Контейнер для громкости */
+.spotify-volume-container {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    margin-top: 10px;
+    gap: 10px;
+}
+
+/* Стилизация самого ползунка */
+.volume-slider {
+    flex-grow: 1;
+    -webkit-appearance: none; /* Убираем стандартный стиль браузера */
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.4); /* Фон дорожки */
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Стилизация "ползунка" (кружка) для Chrome/Safari */
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgb(70, 70, 70);
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Стилизация для Firefox (на всякий случай) */
+.volume-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgb(70, 70, 70);
+    cursor: pointer;
+    border: none;
+}

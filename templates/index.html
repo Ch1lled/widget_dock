@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Widget dock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Колонка 1: Погода -->
+        <div class="column weather-col">
+            <div class="icon-container">
+                <img src="{{ url_for('static', filename='img/icons/' + icon + '.svg') }}" alt="Weather">
+            </div>
+            <div class="temp">{{ temp }}°C</div>
+            <div class="wind">{{ wind }} м/с</div>
+        </div>
+
+        <!-- Колонка 2: Часы -->
+        <div class="column clock-col">
+            <div class="time">14:30</div>
+            <div class="date">24 Октября</div>
+        </div>
+
+        <!-- Колонка 3: Spotify -->
+        <div class="column spotify-col">
+            <div id="sp-playing" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                
+                <!-- Обложка (по умолчанию будет логотип) -->
+                <img id="sp-cover" src="{{ url_for('static', filename='img/spotify-logo.svg') }}" class="spotify-cover" alt="Cover">
+                
+                <!-- Название и исполнитель -->
+                <div id="sp-track" class="spotify-track">---</div>
+                <div id="sp-artist" class="spotify-artist">---</div>
+                
+                <!-- Прогресс-бар -->
+                <div class="spotify-progress-container">
+                    <div class="spotify-time" id="sp-current-time">0:00</div>
+                    <div class="spotify-progress-bar" id="sp-progress-bar">
+                        <div class="spotify-progress-fill" id="sp-progress-fill"></div>
+                    </div>
+                    <div class="spotify-time" id="sp-total-time">0:00</div>
+                </div>
+
+                <!-- Кнопки управления (всегда видны) -->
+                <div class="spotify-controls">
+                    <button class="btn" onclick="spotifyAction('prev')">⏮</button>
+                    <!-- Дадим кнопке id, чтобы менять иконку -->
+                    <button class="btn" id="sp-play-btn" onclick="spotifyAction('play_pause')">▶</button>
+                    <button class="btn" onclick="spotifyAction('next')">⏭</button>
+                </div>
+
+                <!-- Ползунок громкости -->
+                <div class="spotify-volume-container">
+                    <span style="font-size: 16px;">🔈</span>
+                    <input type="range" id="sp-volume-slider" min="0" max="100" value="50" class="volume-slider">
+                    <span style="font-size: 16px;">🔊</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Смена фона
+        document.addEventListener('DOMContentLoaded', () => {
+            const hour = new Date().getHours();
+            const body = document.body;
+            if (hour >= 6 && hour < 12) {
+                body.style.background = 'linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)';
+            } else if (hour >= 12 && hour < 18) {
+                body.style.background = 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)';
+            } else if (hour >= 18 && hour < 21) {
+                body.style.background = 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)';
+            } else {
+                body.style.background = 'linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)';
+            }
+            body.style.backgroundSize = 'cover';
+            body.style.backgroundRepeat = 'no-repeat';
+        });
+
+        // 2. Живые часы
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            // Форматируем дату (например, "24 Октября")
+            const options = { day: 'numeric', month: 'long' };
+            const dateStr = now.toLocaleDateString('ru-RU', options);
+
+            document.querySelector('.time').textContent = `${hours}:${minutes}`;
+            document.querySelector('.date').textContent = dateStr;
+        }
+        
+        updateClock();
+        setInterval(updateClock, 1000); // Обновляем каждую секунду
+
+        // 3. Управление Spotify
+        function spotifyAction(action) {
+            console.log("Отправка команды:", action); // Для отладки
+            fetch(`/spotify/${action}`, { method: 'POST' })
+                .then(response => {
+                    if (response.ok) {
+                        setTimeout(() => location.reload(), 500);
+                    } else {
+                        console.error("Ошибка сервера:", response.status);
+                    }
+                })
+                .catch(err => console.error('Ошибка сети:', err));
+        }
+
+        // Вспомогательная функция форматирования времени (мс -> м:сс)
+        function formatTime(ms) {
+            if (!ms || ms === 0) return "0:00";
+            const totalSeconds = Math.floor(ms / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        }
+
+        // Путь к логотипу
+        const spotifyLogo = "{{ url_for('static', filename='img/spotify-logo.svg') }}";
+
+        function updateSpotifyData() {
+            fetch('/api/spotify')
+                .then(response => response.json())
+                .then(data => {
+                    const trackEl = document.getElementById('sp-track');
+                    const artistEl = document.getElementById('sp-artist');
+                    const cover = document.getElementById('sp-cover');
+                    const currentTimeEl = document.getElementById('sp-current-time');
+                    const totalTimeEl = document.getElementById('sp-total-time');
+                    const fillEl = document.getElementById('sp-progress-fill');
+                    const playBtn = document.getElementById('sp-play-btn');
+
+                    if (data.is_playing) {
+                        // --- Состояние: Играет ---
+                        trackEl.textContent = data.track;
+                        artistEl.textContent = data.artist;
+                        
+                        if (cover.src !== data.cover) cover.src = data.cover;
+                        playBtn.textContent = "⏸"; // Иконка паузы
+
+                        currentTimeEl.textContent = formatTime(data.progress);
+                        totalTimeEl.textContent = formatTime(data.duration);
+                        
+                        if (data.duration > 0) {
+                            const percent = (data.progress / data.duration) * 100;
+                            fillEl.style.width = `${percent}%`;
+                        } else {
+                            fillEl.style.width = '0%';
+                        }
+                    } else {
+                        // --- Состояние: Пауза / Ничего не играет ---
+                        trackEl.textContent = "---";
+                        artistEl.textContent = "---";
+                        cover.src = spotifyLogo;
+                        playBtn.textContent = "▶"; // Иконка плея
+
+                        currentTimeEl.textContent = "0:00";
+                        totalTimeEl.textContent = "0:00";
+                        fillEl.style.width = '0%';
+                    }
+
+                    // Обновление громкости
+                    if (data.volume !== undefined && volumeSlider) {
+                        if (document.activeElement !== volumeSlider) {
+                            volumeSlider.value = data.volume;
+                        }
+                    }
+                })
+                .catch(err => console.error('Ошибка обновления Spotify:', err));
+        }
+
+        // --- Логика перемотки по клику на полоску ---
+        document.getElementById('sp-progress-bar').addEventListener('click', function(e) {
+            // Получаем координаты клика относительно полоски
+            const rect = this.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            
+            // Вычисляем процент клика
+            const percent = clickX / width;
+            
+            // Получаем общую длительность из скрытого текста (парсим "м:сс")
+            const totalTimeStr = document.getElementById('sp-total-time').textContent;
+            const parts = totalTimeStr.split(':');
+            const totalSeconds = parseInt(parts[0]) * 60 + parseInt(parts[1]);
+            
+            if (totalSeconds > 0) {
+                const seekMs = Math.floor(percent * totalSeconds * 1000);
+                
+                // Отправляем запрос на сервер
+                fetch(`/spotify/seek/${seekMs}`, { method: 'POST' })
+                    .then(() => {
+                        // Сразу обновляем UI, не дожидаясь следующего опроса
+                        document.getElementById('sp-progress-fill').style.width = `${percent * 100}%`;
+                        document.getElementById('sp-current-time').textContent = formatTime(seekMs);
+                    });
+            }
+        });
+
+        // Получаем элемент ползунка
+        const volumeSlider = document.getElementById('sp-volume-slider');
+
+        // --- Отправка данных при перемещении ползунка ---
+        let volumeTimeout; // Таймер для "дебаунса" (чтобы не спамить сервер)
+
+        volumeSlider.addEventListener('input', function() {
+            const vol = this.value;
+            
+            // Очищаем предыдущий таймер
+            clearTimeout(volumeTimeout);
+            
+            // Отправляем запрос через 100 мс после последнего движения
+            volumeTimeout = setTimeout(() => {
+                fetch(`/spotify/volume/${vol}`, { method: 'POST' })
+                    .catch(err => console.error('Ошибка громкости:', err));
+            }, 100);
+        });
+
+        // Запускаем интервал
+        setInterval(updateSpotifyData, 1000);
+        updateSpotifyData();
+    </script>
+
+</body>
+</html>
