@@ -1,0 +1,31 @@
+<div id="sp-playing" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+    <!-- Обложка -->
+    <img id="sp-cover" src="{{ url_for('static', filename='img/spotify-logo.svg') }}" class="spotify-cover" alt="Cover">
+    
+    <!-- Название и исполнитель -->
+    <div id="sp-track" class="spotify-track">---</div>
+    <div id="sp-artist" class="spotify-artist">---</div>
+    
+    <!-- Прогресс-бар -->
+    <div class="spotify-progress-container">
+        <div class="spotify-time" id="sp-current-time">0:00</div>
+        <div class="spotify-progress-bar" id="sp-progress-bar">
+            <div class="spotify-progress-fill" id="sp-progress-fill"></div>
+        </div>
+        <div class="spotify-time" id="sp-total-time">0:00</div>
+    </div>
+
+    <!-- Кнопки управления -->
+    <div class="spotify-controls">
+        <button class="btn" onclick="spotifyAction('prev')">⏮</button>
+        <button class="btn" id="sp-play-btn" onclick="spotifyAction('play_pause')">▶</button>
+        <button class="btn" onclick="spotifyAction('next')">⏭</button>
+    </div>
+
+    <!-- Ползунок громкости -->
+    <div class="spotify-volume-container">
+        <span style="font-size: 16px;">🔈</span>
+        <input type="range" id="sp-volume-slider" min="0" max="100" value="50" class="volume-slider">
+        <span style="font-size: 16px;">🔊</span>
+    </div>
+</div>
