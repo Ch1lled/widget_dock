@@ -1,0 +1,99 @@
+.calendar-widget {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.calendar-title {
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.btn-nav {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    color: rgb(70, 70, 70);
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-nav:active {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 5px;
+    width: 100%;
+    text-align: center;
+    min-height: 230px;
+}
+
+.cal-day-name {
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0.6;
+    padding-bottom: 5px;
+}
+
+.cal-day {
+    font-size: 16px;
+    padding: 5px 0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 0 auto;
+}
+
+.cal-weekend, .cal-day.weekend {
+    color: #d9534f;
+}
+
+.cal-day.today {
+    background-color: rgb(70, 70, 70);
+    color: white;
+    font-weight: bold;
+}
+
+.cal-nav-left {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-today {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    color: rgb(70, 70, 70);
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-today:active {
+    background: rgba(255, 255, 255, 0.6);
+}

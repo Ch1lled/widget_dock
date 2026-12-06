@@ -1,0 +1,12 @@
+.time {
+    font-size: 120px;
+    font-weight: bold;
+    line-height: 1;
+    margin: 0;
+}
+
+.date {
+    font-size: 32px;
+    margin-top: 10px;
+    opacity: 0.8;
+}

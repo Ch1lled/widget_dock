@@ -1,0 +1,26 @@
+.icon-container {
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
+
+.icon-container img {
+    display: block;
+    width: 180px; /* Увеличили для баланса */
+    height: auto;
+    margin: 0;
+}
+
+.temp {
+    font-size: 120px; /* Увеличили */
+    font-weight: bold;
+    line-height: 1;
+    margin: -10px 0 5px 0;
+}
+
+.wind {
+    font-size: 36px; /* Увеличили */
+    line-height: 1;
+    margin: 0;
+    opacity: 0.9;
+}

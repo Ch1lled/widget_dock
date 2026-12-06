@@ -3,32 +3,41 @@
 <head>
     <meta charset="utf-8">
     <title>Widget dock</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/weather.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/clock.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/calendar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/spotify.css') }}">
 </head>
 <body>
     <div class="dashboard">
-        <!-- Колонка 1: Погода -->
+        
+        <!-- КОЛОНКА 1: Погода -->
         <div class="column weather-col">
             {% include 'widgets/weather.html' %}
         </div>
 
-        <!-- Колонка 2: Часы и Календарь -->
+        <!-- КОЛОНКА 2: Часы + Календарь -->
         <div class="column clock-col">
             {% include 'widgets/clock.html' %}
-
+            
             <!-- Разделитель -->
             <div style="height: 20px;"></div>
             
             {% include 'widgets/calendar.html' %}
         </div>
 
-        <!-- Колонка 3: Spotify -->
+        <!-- КОЛОНКА 3: Spotify -->
         <div class="column spotify-col">
             {% include 'widgets/spotify.html' %}
         </div>
+
     </div>
 
-    <!-- Подключаем скрипты -->
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/calendar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/spotify.js') }}"></script>
 </body>
 </html>
