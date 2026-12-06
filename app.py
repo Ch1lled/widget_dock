@@ -4,6 +4,7 @@ from flask import (
     jsonify
 )
 from services.weather import get_weather_info
+from services.calendar import get_calendar_data
 from services import spotify as spoti
 
 app = Flask(__name__)
@@ -11,6 +12,7 @@ app = Flask(__name__)
 @app.route("/")
 def index():
     weather_data = get_weather_info()
+    calendar_data = get_calendar_data()
     spotify_data = spoti.get_spotify_info()
 
     return render_template(
@@ -18,8 +20,13 @@ def index():
         temp=weather_data["temp"], 
         wind=weather_data["wind"], 
         icon=weather_data["icon"],
-        spotify=spotify_data
+        spotify=spotify_data,
+        calendar=calendar_data
     )
+
+@app.route("/api/calendar/<int:year>/<int:month>")
+def api_calendar(year, month):
+    return jsonify(get_calendar_data(year, month))
 
 @app.route("/api/spotify")
 def api_spotify():

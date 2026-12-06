@@ -1,0 +1,31 @@
+<div class="calendar-widget">
+    <div class="calendar-header">
+        <button class="btn-nav" id="cal-prev">❮</button>
+        <div class="calendar-title" id="cal-title">{{ calendar.month_name }} {{ calendar.year }}</div>
+        <button class="btn-nav" id="cal-next">❯</button>
+    </div>
+    
+    <div class="calendar-grid" id="cal-grid">
+        <!-- Дни недели -->
+        <div class="cal-day-name">Пн</div>
+        <div class="cal-day-name">Вт</div>
+        <div class="cal-day-name">Ср</div>
+        <div class="cal-day-name">Чт</div>
+        <div class="cal-day-name">Пт</div>
+        <div class="cal-day-name cal-weekend">Сб</div>
+        <div class="cal-day-name cal-weekend">Вс</div>
+        
+        <!-- Сами дни будут генерироваться JS при загрузке, 
+             а здесь мы выводим их для первоначальной отрисовки -->
+        {% for week in calendar.weeks %}
+            {% for day in week %}
+                {% if day == 0 %}
+                    <div class="cal-day empty"></div>
+                {% else %}
+                    <div class="cal-day {% if day == calendar.today %}today{% endif %} {% if loop.index > 5 %}weekend{% endif %}" 
+                         data-day="{{ day }}">{{ day }}</div>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>

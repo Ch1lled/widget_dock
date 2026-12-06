@@ -12,9 +12,14 @@
             {% include 'widgets/weather.html' %}
         </div>
 
-        <!-- Колонка 2: Часы -->
+        <!-- Колонка 2: Часы и Календарь -->
         <div class="column clock-col">
             {% include 'widgets/clock.html' %}
+
+            <!-- Разделитель -->
+            <div style="height: 20px;"></div>
+            
+            {% include 'widgets/calendar.html' %}
         </div>
 
         <!-- Колонка 3: Spotify -->
