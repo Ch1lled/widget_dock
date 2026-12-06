@@ -20,6 +20,7 @@ def index():
         temp=weather_data["temp"], 
         wind=weather_data["wind"], 
         icon=weather_data["icon"],
+        forecast=weather_data["forecast"],
         spotify=spotify_data,
         calendar=calendar_data
     )

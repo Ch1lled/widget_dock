@@ -3,3 +3,28 @@
 </div>
 <div class="temp">{{ temp }}°C</div>
 <div class="wind">{{ wind }} м/с</div>
+
+<!-- Блок с прогнозом -->
+<div class="forecast-container">
+    <div class="forecast-item">
+        <div class="forecast-label">Утро</div>
+        <!-- Добавили иконку -->
+        <img class="forecast-icon" src="{{ url_for('static', filename='img/icons/' + forecast.morning.icon + '.svg') }}" alt="Morning">
+        <div class="forecast-temp">{{ forecast.morning.temp }}°</div>
+    </div>
+    <div class="forecast-item">
+        <div class="forecast-label">День</div>
+        <img class="forecast-icon" src="{{ url_for('static', filename='img/icons/' + forecast.day.icon + '.svg') }}" alt="Day">
+        <div class="forecast-temp">{{ forecast.day.temp }}°</div>
+    </div>
+    <div class="forecast-item">
+        <div class="forecast-label">Вечер</div>
+        <img class="forecast-icon" src="{{ url_for('static', filename='img/icons/' + forecast.evening.icon + '.svg') }}" alt="Evening">
+        <div class="forecast-temp">{{ forecast.evening.temp }}°</div>
+    </div>
+        <div class="forecast-item">
+        <div class="forecast-label">Ночь</div>
+        <img class="forecast-icon" src="{{ url_for('static', filename='img/icons/' + forecast.night.icon + '.svg') }}" alt="Night">
+        <div class="forecast-temp">{{ forecast.night.temp }}°</div>
+    </div>
+</div>
